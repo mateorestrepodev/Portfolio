@@ -95,7 +95,7 @@ export default function Section3({ onSectionChange }: any) {
       {/* === TÍTULO "PROJECTS" (AJUSTADO MÁS ABAJO) === */}
       {/* top-32 en móvil, lg:top-48 en desktop */}
       <motion.h1
-        className="absolute top-32 lg:top-48 w-full text-center text-4xl lg:text-5xl font-semibold text-gray-800 uppercase tracking-widest z-0 pointer-events-none"
+        className="absolute top-40 lg:top-48 w-full text-center text-4xl lg:text-5xl font-semibold text-white uppercase tracking-widest z-0 pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.5 } }}
       >
@@ -119,7 +119,7 @@ export default function Section3({ onSectionChange }: any) {
               <motion.div
                 key={project.id}
                 // Tamaño responsivo
-                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-video rounded-xl shadow-2xl"
+                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-video rounded-lg shadow-2xl"
                 style={{ zIndex }}
                 animate={{
                   x: `${distance * 15}%`,
@@ -138,7 +138,7 @@ export default function Section3({ onSectionChange }: any) {
                 }}
               >
                 <div
-                  className={`relative w-full h-full rounded-xl overflow-hidden cursor-pointer group border border-white/10 bg-gray-900`}
+                  className={`relative w-full h-full rounded-lg overflow-hidden cursor-pointer group border border-white/10 bg-gray-900`}
                 >
                   <Image
                     src={project.img}
@@ -163,8 +163,8 @@ export default function Section3({ onSectionChange }: any) {
                       <h3 className="text-2xl font-bold mb-2">
                         {project.name}
                       </h3>
-                      <span className="text-sm font-medium bg-white text-black px-6 py-2 rounded-full transform scale-95 hover:scale-105 transition-transform">
-                        Visitar Sitio
+                      <span className="text-sm font-medium bg-white text-black px-6 py-2 rounded-lg transform scale-95 hover:scale-105 transition-transform">
+                        visit site
                       </span>
                     </div>
                   )}

@@ -17,10 +17,12 @@ export default function Section1({ onSectionChange }: any) {
 
   const aboutMe = {
     name: "Mateo",
-    title: "Web Developer, Medellín",
+    // Título más fuerte: Abarca Web y Móvil
+    title: "Full Stack & Mobile Developer",
     profileImage: "/teinho.png",
-    bio: "Soy un desarrollador apasionado con 2 años de experiencia. Me especializo en crear experiencias web sutiles y funcionales con Next.js, Tailwind CSS y TypeScript.",
-    status: "Disponible",
+    // Bio estratégica: Seniority + Tech Stack + Filosofía de diseño
+    bio: "Senior Developer with 5+ years of experience. I craft subtle, high-performance web and mobile applications using Next.js, React Native, and TypeScript.",
+    status: "Available",
   };
 
   const socialLinks = [

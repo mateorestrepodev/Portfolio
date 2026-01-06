@@ -38,7 +38,7 @@ export default function SiteFooterNav({
       <div
         className="flex items-center justify-between md:justify-center gap-2 md:gap-6 px-6 py-3 md:px-4 md:py-2
                    bg-black/60 backdrop-blur-xl md:bg-white/0 md:backdrop-blur-lg 
-                   rounded-2xl md:rounded-md border border-white/10 shadow-2xl md:shadow-lg"
+                   rounded-lg md:rounded-md border border-white/10 shadow-2xl md:shadow-lg"
       >
         {/* === 1. LOGO HOME (Sección 1) === */}
         <button
@@ -79,7 +79,7 @@ export default function SiteFooterNav({
           }`}
           onClick={() => onSectionChange(4)}
         >
-          Habilidades
+          Skills
         </button>
         {/* Icono Móvil */}
         <button
@@ -102,7 +102,7 @@ export default function SiteFooterNav({
           }`}
           onClick={() => onSectionChange(3)}
         >
-          Proyectos
+          Projects
         </button>
         {/* Icono Móvil */}
         <button

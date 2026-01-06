@@ -20,7 +20,7 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
         // max-w-lg: Un ancho máximo más contenido (menos ancho que antes).
         // max-h-[85vh]: Altura máxima del 85% de la pantalla para evitar desbordes verticales.
         // overflow-y-auto: Scroll interno si el contenido es muy largo en móviles pequeños.
-        className="relative bg-[#0a0a0a] text-white border border-white/10 rounded-xl shadow-2xl 
+        className="relative bg-[#0a0a0a] text-white border border-white/10 rounded-lg shadow-2xl 
                    w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col"
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}

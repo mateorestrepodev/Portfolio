@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Web Developer specialized in Next.js, Tailwind CSS & TypeScript. Creating high-end digital experiences.",
   icons: {
-    icon: "/logonew.png",
+    icon: "/logonew.svg",
   },
   openGraph: {
     title: "Portfolio Mateo Restrepo",
