@@ -43,19 +43,14 @@ export default function Section1({ onSectionChange }: any) {
   };
 
   return (
-    // CAMBIO 1: h-[100dvh] ajusta la altura al área visible real del móvil (evita problemas con la barra de URL)
     <main className="bg-black text-white h-[100dvh] flex flex-col relative overflow-hidden">
       {/* 1. BARRA DE NAVEGACIÓN SUPERIOR */}
       <SiteHeader onSectionChange={onSectionChange} />
 
       {/* === CONTENIDO PRINCIPAL === */}
       <div className="flex-1 flex flex-col lg:flex-row w-full h-full relative">
-        {/* --- LADO IZQUIERDO: TEXTO --- */}
-        {/* CAMBIO 2: 
-            - 'pb-36' (más padding abajo) para asegurar que flote sobre el NavFooter.
-            - 'space-y-2 lg:space-y-4' para compactar el texto en móvil y que quepa bien.
-            - Mantenemos 'justify-end' y 'h-full'.
-        */}
+        {/* --- LADO IZQUIERDO: TEXTO (ABAJO) --- */}
+        {/* Mantenemos justify-end y pb-36 para que se quede abajo y libre del footer */}
         <div className="w-full h-full lg:w-1/2 flex flex-col space-y-2 lg:space-y-4 justify-end px-8 pt-8 pb-36 lg:p-16 z-20 relative pointer-events-none lg:pointer-events-auto">
           <motion.div
             className="flex items-center gap-2 pointer-events-auto"
@@ -72,7 +67,6 @@ export default function Section1({ onSectionChange }: any) {
           </motion.div>
 
           <motion.h1
-            // Ajustamos un poco el tamaño en móvil para asegurar que no ocupe demasiado
             className="text-5xl sm:text-6xl lg:text-8xl font-semibold uppercase pointer-events-auto"
             variants={contentVariants}
             custom={2}
@@ -126,9 +120,10 @@ export default function Section1({ onSectionChange }: any) {
         </motion.div>
       </div>
 
-      {/* === REDES SOCIALES (Solo Desktop) === */}
+      {/* === REDES SOCIALES (CENTRADAS VERTICALMENTE) === */}
       <motion.div
-        className="hidden lg:flex absolute top-[220px] right-8 z-30 flex-col gap-5"
+        // CAMBIO CLAVE: 'top-1/2' y '-translate-y-1/2' las centra perfectamente en el eje Y.
+        className="flex absolute top-1/2 -translate-y-1/2 right-4 lg:right-8 z-30 flex-col gap-5"
         initial={{ opacity: 0, x: 50 }}
         animate={{
           opacity: 1,
@@ -142,9 +137,10 @@ export default function Section1({ onSectionChange }: any) {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-600 hover:text-white transition-colors"
+            className="text-white/80 hover:text-white transition-colors"
           >
-            {React.cloneElement(link.icon, { size: 20 })}
+            {React.cloneElement(link.icon, { size: 24 })}
+            {/* Aumenté un poco el tamaño del icono a 24 para mejor toque en móvil */}
           </a>
         ))}
       </motion.div>
