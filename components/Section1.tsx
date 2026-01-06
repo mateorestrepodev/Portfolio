@@ -43,18 +43,20 @@ export default function Section1({ onSectionChange }: any) {
   };
 
   return (
-    <main className="bg-black text-white h-screen flex flex-col relative overflow-hidden">
+    // CAMBIO 1: h-[100dvh] ajusta la altura al área visible real del móvil (evita problemas con la barra de URL)
+    <main className="bg-black text-white h-[100dvh] flex flex-col relative overflow-hidden">
       {/* 1. BARRA DE NAVEGACIÓN SUPERIOR */}
       <SiteHeader onSectionChange={onSectionChange} />
 
       {/* === CONTENIDO PRINCIPAL === */}
       <div className="flex-1 flex flex-col lg:flex-row w-full h-full relative">
         {/* --- LADO IZQUIERDO: TEXTO --- */}
-        {/* CORRECCIÓN CLAVE: Agregado 'h-full'.
-           Sin esto, el contenedor solo mide lo que mide el texto y se queda arriba.
-           Con 'h-full', ocupa toda la pantalla y 'justify-end' baja el texto al fondo.
+        {/* CAMBIO 2: 
+            - 'pb-36' (más padding abajo) para asegurar que flote sobre el NavFooter.
+            - 'space-y-2 lg:space-y-4' para compactar el texto en móvil y que quepa bien.
+            - Mantenemos 'justify-end' y 'h-full'.
         */}
-        <div className="w-full h-full lg:w-1/2 flex flex-col space-y-4 justify-end px-8 pt-8 pb-32 lg:p-16 z-20 relative pointer-events-none lg:pointer-events-auto">
+        <div className="w-full h-full lg:w-1/2 flex flex-col space-y-2 lg:space-y-4 justify-end px-8 pt-8 pb-36 lg:p-16 z-20 relative pointer-events-none lg:pointer-events-auto">
           <motion.div
             className="flex items-center gap-2 pointer-events-auto"
             variants={contentVariants}
@@ -70,7 +72,8 @@ export default function Section1({ onSectionChange }: any) {
           </motion.div>
 
           <motion.h1
-            className="text-6xl lg:text-8xl font-semibold uppercase pointer-events-auto"
+            // Ajustamos un poco el tamaño en móvil para asegurar que no ocupe demasiado
+            className="text-5xl sm:text-6xl lg:text-8xl font-semibold uppercase pointer-events-auto"
             variants={contentVariants}
             custom={2}
             initial="hidden"
@@ -80,7 +83,7 @@ export default function Section1({ onSectionChange }: any) {
           </motion.h1>
 
           <motion.h2
-            className="text-xl lg:text-2xl text-gray-400 pointer-events-auto"
+            className="text-lg sm:text-xl lg:text-2xl text-gray-400 pointer-events-auto"
             variants={contentVariants}
             custom={3}
             initial="hidden"
@@ -90,7 +93,7 @@ export default function Section1({ onSectionChange }: any) {
           </motion.h2>
 
           <motion.p
-            className="text-base text-gray-300 max-w-lg pointer-events-auto"
+            className="text-sm sm:text-base text-gray-300 max-w-lg pointer-events-auto"
             variants={contentVariants}
             custom={4}
             initial="hidden"
