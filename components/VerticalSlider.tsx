@@ -15,7 +15,7 @@ export default function VerticalSlider({ experience }: VerticalSliderProps) {
     // 2. Añadimos 'items-start' y 'text-left' para alinear todo
     <div
       className="absolute flex flex-col w-full md:w-10/12 
-                 items-start text-left p-6"
+                 items-start text-left"
       // La altura (h-48) es controlada por Section4, esto es perfecto
     >
       {/* Este es un layout mucho más profesional y limpio:

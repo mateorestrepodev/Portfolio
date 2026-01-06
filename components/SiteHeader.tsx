@@ -11,10 +11,7 @@ interface SiteHeaderProps {
 export default function SiteHeader({ onSectionChange }: SiteHeaderProps) {
   return (
     <motion.header
-      // absolute top-0: Para que flote sobre el fondo negro/imagen sin empujar contenido.
-      // items-center: Alinea verticalmente el logo y el botón (centro con centro).
-      // px-6 pt-6: Margen interno para que no quede pegado a los bordes.
-      className="absolute top-0 left-0 w-full flex justify-between items-center z-40 px-6 pt-6"
+      className="absolute top-0 left-0 w-full flex justify-between items-center z-40 pl-1 pr-7 "
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 0.5 } }}
     >
