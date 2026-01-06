@@ -88,11 +88,11 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
 
   // Array de imágenes para el remolino (basado en tus proyectos)
   const projects = [
-    { id: "p1", name: "AEI", img: "/images/aei.jpg" },
-    { id: "p2", name: "Empacol", img: "/images/empacol.jpg" },
-    { id: "p3", name: "Glamto", img: "/images/glamto.jpg" },
-    { id: "p4", name: "Liensso", img: "/images/liensso.jpg" },
-    { id: "p5", name: "Numo", img: "/images/numo.jpg" },
+    { id: "p1", name: "AEI", img: "/aei.jpg" },
+    { id: "p2", name: "Empacol", img: "/empacol.jpg" },
+    { id: "p3", name: "Glamto", img: "/glamto.jpg" },
+    { id: "p4", name: "Liensso", img: "/liensso.jpg" },
+    { id: "p5", name: "Numo", img: "/numo.jpg" },
   ];
 
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
