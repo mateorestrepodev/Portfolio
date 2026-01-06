@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Web Developer specialized in Next.js, Tailwind CSS & TypeScript. Creating high-end digital experiences.",
   icons: {
-    icon: "/logonew.svg",
+    icon: "/logoTeo.svg",
   },
   openGraph: {
     title: "Portfolio Mateo Restrepo",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Mateo Restrepo Portfolio",
     images: [
       {
-        url: "https://rpo95.vercel.app/path/to/logonew.svg", // Asegúrate de tener una imagen OG real (1200x630px) para compartir
+        url: "https://rpo95.vercel.app/path/to/logoTeo.svg", // Asegúrate de tener una imagen OG real (1200x630px) para compartir
         width: 800,
         height: 800,
       },
