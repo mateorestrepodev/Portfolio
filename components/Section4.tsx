@@ -140,7 +140,7 @@ export default function Section4({ onSectionChange }: Section4Props) {
 
           {/* --- LADO DERECHO: MY SKILLS --- */}
           {/* space-y-8 asegura que el contenido empiece a la misma altura que Experience */}
-          <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start space-y-8 z-20">
+          <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start space-y-3 md:space-y-8 z-20">
             <motion.h1
               className="text-4xl lg:text-5xl font-semibold text-center lg:text-left tracking-wide"
               variants={contentVariants}
