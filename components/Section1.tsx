@@ -8,16 +8,13 @@ import Image from "next/image";
 import { FiGithub, FiLinkedin, FiInstagram } from "react-icons/fi";
 import SiteHeader from "./SiteHeader";
 import SiteFooterNav from "./SiteFooterNav";
-import { ModalAbout } from "."; // Importar el modal
+import { ModalAbout } from ".";
 
-// --- Componente Section1 (Home/Bio) ---
 export default function Section1({ onSectionChange }: any) {
-  // El estado del modal ahora está aquí
   const [isModalOpen, setIsModalOpen] = useState(false);
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
-  // --- CONTENIDO DE LA SECCIÓN (Madhu Layout) ---
   const aboutMe = {
     name: "Mateo",
     title: "Web Developer, Medellín",
@@ -26,14 +23,12 @@ export default function Section1({ onSectionChange }: any) {
     status: "Disponible",
   };
 
-  // Links de redes
   const socialLinks = [
     { icon: <FiLinkedin />, href: "https://www.linkedin.com/in/rpo95/" },
     { icon: <FiGithub />, href: "https://github.com/tu-usuario" },
     { icon: <FiInstagram />, href: "https://www.instagram.com/rpo95?" },
   ];
 
-  // Variantes de animación para la entrada del contenido
   const contentVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i: number) => ({
@@ -52,12 +47,16 @@ export default function Section1({ onSectionChange }: any) {
       {/* 1. BARRA DE NAVEGACIÓN SUPERIOR */}
       <SiteHeader onSectionChange={onSectionChange} />
 
-      {/* === CONTENIDO 50/50: TEXTO E IMAGEN === */}
-      <div className="flex-1 flex flex-col lg:flex-row w-full h-full ">
+      {/* === CONTENIDO PRINCIPAL === */}
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-full relative">
         {/* --- LADO IZQUIERDO: TEXTO --- */}
-        <div className="w-full lg:w-1/2 flex flex-col space-y-4 justify-end p-8">
+        {/* CORRECCIÓN CLAVE: Agregado 'h-full'.
+           Sin esto, el contenedor solo mide lo que mide el texto y se queda arriba.
+           Con 'h-full', ocupa toda la pantalla y 'justify-end' baja el texto al fondo.
+        */}
+        <div className="w-full h-full lg:w-1/2 flex flex-col space-y-4 justify-end px-8 pt-8 pb-32 lg:p-16 z-20 relative pointer-events-none lg:pointer-events-auto">
           <motion.div
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 pointer-events-auto"
             variants={contentVariants}
             custom={1}
             initial="hidden"
@@ -71,7 +70,7 @@ export default function Section1({ onSectionChange }: any) {
           </motion.div>
 
           <motion.h1
-            className="text-6xl lg:text-8xl font-semibold uppercase"
+            className="text-6xl lg:text-8xl font-semibold uppercase pointer-events-auto"
             variants={contentVariants}
             custom={2}
             initial="hidden"
@@ -81,7 +80,7 @@ export default function Section1({ onSectionChange }: any) {
           </motion.h1>
 
           <motion.h2
-            className="text-xl lg:text-2xl text-gray-400"
+            className="text-xl lg:text-2xl text-gray-400 pointer-events-auto"
             variants={contentVariants}
             custom={3}
             initial="hidden"
@@ -91,7 +90,7 @@ export default function Section1({ onSectionChange }: any) {
           </motion.h2>
 
           <motion.p
-            className="text-base text-gray-300 max-w-lg"
+            className="text-base text-gray-300 max-w-lg pointer-events-auto"
             variants={contentVariants}
             custom={4}
             initial="hidden"
@@ -103,7 +102,7 @@ export default function Section1({ onSectionChange }: any) {
 
         {/* --- LADO DERECHO: IMAGEN --- */}
         <motion.div
-          className="w-full lg:w-1/2 h-full absolute top-0 right-0 z-10"
+          className="w-full h-full absolute top-0 right-0 z-0 lg:w-1/2 lg:z-10"
           initial={{ opacity: 0, x: 50 }}
           animate={{
             opacity: 1,
@@ -115,16 +114,18 @@ export default function Section1({ onSectionChange }: any) {
             src={aboutMe.profileImage}
             alt="Foto de perfil de TEO"
             fill={true}
-            className="object-cover object-center filter grayscale opacity-80 pr-9"
+            className="object-cover object-center filter grayscale 
+                       opacity-30 blur-sm 
+                       lg:opacity-80 lg:blur-0 lg:pr-9"
             quality={100}
             priority
           />
         </motion.div>
       </div>
 
-      {/* === 3. "RENDIJITA" DE REDES SOCIALES === */}
+      {/* === REDES SOCIALES (Solo Desktop) === */}
       <motion.div
-        className="absolute top-[220px] right-4 lg:right-8 z-30 flex flex-col gap-5"
+        className="hidden lg:flex absolute top-[220px] right-8 z-30 flex-col gap-5"
         initial={{ opacity: 0, x: 50 }}
         animate={{
           opacity: 1,
@@ -145,14 +146,14 @@ export default function Section1({ onSectionChange }: any) {
         ))}
       </motion.div>
 
-      {/* 4. BARRA DE NAVEGACIÓN INFERIOR */}
+      {/* BARRA DE NAVEGACIÓN INFERIOR */}
       <SiteFooterNav
         activeSection={1}
         onSectionChange={onSectionChange}
         onOpenModal={handleOpenModal}
       />
 
-      {/* ModalAbout siempre debe estar presente */}
+      {/* ModalAbout */}
       {isModalOpen && (
         <ModalAbout isOpen={isModalOpen} onClose={handleCloseModal} />
       )}

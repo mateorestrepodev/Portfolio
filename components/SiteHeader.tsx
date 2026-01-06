@@ -14,7 +14,7 @@ export default function SiteHeader({ onSectionChange }: SiteHeaderProps) {
   return (
     <motion.header
       // Padding horizontal y superior para alinear al borde
-      className="w-full flex justify-between items-center z-30
+      className="w-full flex justify-between items-center z-30 
                  pr-6 "
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 0.5 } }}
