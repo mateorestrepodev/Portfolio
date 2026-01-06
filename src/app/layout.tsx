@@ -1,33 +1,43 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter } from "next/font/google"; // Podríamos cambiar a una fuente más "arquitectónica" como 'Manrope' o 'Space Grotesk' luego.
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+// Configuración SEO y Social completa para atraer clientes
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Portfolio Mateo Restrepo",
+  title: "Mateo Restrepo | Creative Developer",
+  description:
+    "Web Developer specialized in Next.js, Tailwind CSS & TypeScript. Creating high-end digital experiences.",
+  icons: {
+    icon: "/logonew.png",
+  },
+  openGraph: {
+    title: "Portfolio Mateo Restrepo",
+    description: "Web Developer focused on high-end digital experiences.",
+    url: "https://rpo95.vercel.app/",
+    siteName: "Mateo Restrepo Portfolio",
+    images: [
+      {
+        url: "https://rpo95.vercel.app/path/to/logonew.svg", // Asegúrate de tener una imagen OG real (1200x630px) para compartir
+        width: 800,
+        height: 800,
+      },
+    ],
+    type: "website",
+  },
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="icon" href="/teo.svg" />
-        <meta property="og:title" content="Portfolio Mateo Restrepo" />
-        <meta property="og:description" content="Portfolio Mateo Restrepo" />
-        <meta property="og:url" content="https://rpo95.vercel.app/" />
-        <meta
-          property="og:image"
-          content="https://rpo95.vercel.app/path/to/teo.svg"
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Portfolio Mateo Restrepo" />
-      </head>
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} min-h-screen flex flex-col`}>
+        {children}
+      </body>
     </html>
   );
 }

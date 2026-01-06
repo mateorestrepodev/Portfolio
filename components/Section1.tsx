@@ -1,83 +1,160 @@
+// components/Section1.tsx
 "use client";
 
-import React, { useState } from "react";
-import { RiArrowRightDoubleLine } from "react-icons/ri";
 import { motion } from "framer-motion";
+import LogoTEO from "./LogoTEO";
+import React, { useState } from "react";
 import Image from "next/image";
-import ModalContact from "./ModalContact";
+import { FiGithub, FiLinkedin, FiInstagram } from "react-icons/fi";
+import SiteHeader from "./SiteHeader";
+import SiteFooterNav from "./SiteFooterNav";
+import { ModalAbout } from "."; // Importar el modal
 
+// --- Componente Section1 (Home/Bio) ---
 export default function Section1({ onSectionChange }: any) {
+  // El estado del modal ahora está aquí
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
+  // --- CONTENIDO DE LA SECCIÓN (Madhu Layout) ---
+  const aboutMe = {
+    name: "Mateo",
+    title: "Web Developer, Medellín",
+    profileImage: "/teinho.png",
+    bio: "Soy un desarrollador apasionado con 2 años de experiencia. Me especializo en crear experiencias web sutiles y funcionales con Next.js, Tailwind CSS y TypeScript.",
+    status: "Disponible",
+  };
+
+  // Links de redes
+  const socialLinks = [
+    { icon: <FiLinkedin />, href: "https://www.linkedin.com/in/rpo95/" },
+    { icon: <FiGithub />, href: "https://github.com/tu-usuario" },
+    { icon: <FiInstagram />, href: "https://www.instagram.com/rpo95?" },
+  ];
+
+  // Variantes de animación para la entrada del contenido
+  const contentVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.2 + 0.5,
+        type: "spring",
+        stiffness: 100,
+      },
+    }),
+  };
+
   return (
-    <main className="main-background h-full lg:h-screen bg-cover flex justify-center items-center">
+    <main className="bg-black text-white h-screen flex flex-col relative overflow-hidden">
+      {/* 1. BARRA DE NAVEGACIÓN SUPERIOR */}
+      <SiteHeader onSectionChange={onSectionChange} />
+
+      {/* === CONTENIDO 50/50: TEXTO E IMAGEN === */}
+      <div className="flex-1 flex flex-col lg:flex-row w-full h-full ">
+        {/* --- LADO IZQUIERDO: TEXTO --- */}
+        <div className="w-full lg:w-1/2 flex flex-col space-y-4 justify-end p-8">
+          <motion.div
+            className="flex items-center gap-2"
+            variants={contentVariants}
+            custom={1}
+            initial="hidden"
+            animate="visible"
+          >
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-md bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-md h-3 w-3 bg-green-500"></span>
+            </span>
+            <span className="text-sm text-green-400">{aboutMe.status}</span>
+          </motion.div>
+
+          <motion.h1
+            className="text-6xl lg:text-8xl font-semibold uppercase"
+            variants={contentVariants}
+            custom={2}
+            initial="hidden"
+            animate="visible"
+          >
+            {aboutMe.name}
+          </motion.h1>
+
+          <motion.h2
+            className="text-xl lg:text-2xl text-gray-400"
+            variants={contentVariants}
+            custom={3}
+            initial="hidden"
+            animate="visible"
+          >
+            {aboutMe.title}
+          </motion.h2>
+
+          <motion.p
+            className="text-base text-gray-300 max-w-lg"
+            variants={contentVariants}
+            custom={4}
+            initial="hidden"
+            animate="visible"
+          >
+            {aboutMe.bio}
+          </motion.p>
+        </div>
+
+        {/* --- LADO DERECHO: IMAGEN --- */}
+        <motion.div
+          className="w-full lg:w-1/2 h-full absolute top-0 right-0 z-10"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{
+            opacity: 1,
+            x: 0,
+            transition: { duration: 0.6, delay: 0.8, ease: "easeOut" },
+          }}
+        >
+          <Image
+            src={aboutMe.profileImage}
+            alt="Foto de perfil de TEO"
+            fill={true}
+            className="object-cover object-center filter grayscale opacity-80 pr-9"
+            quality={100}
+            priority
+          />
+        </motion.div>
+      </div>
+
+      {/* === 3. "RENDIJITA" DE REDES SOCIALES === */}
       <motion.div
-        className="bg-cover py-10 lg:py-0 opacity-95 w-5/6 shadow-lg shadow-white h-5/6 flex flex-col lg:flex-row space-y-5 lg:space-y-0"
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 0.8,
-          delay: 0.5,
-          ease: [0, 0.71, 0.2, 1.01],
+        className="absolute top-[220px] right-4 lg:right-8 z-30 flex flex-col gap-5"
+        initial={{ opacity: 0, x: 50 }}
+        animate={{
+          opacity: 1,
+          x: 0,
+          transition: { duration: 0.5, delay: 1.2 },
         }}
       >
-        <div className="w-full lg:w-6/12 font-semibold flex flex-col md:items-center lg:items-start justify-center lg:justify-end space-y-10 lg:space-y-0 bg-transparent text-white p-3">
-          <p className="border w-full text-end text-lg px-3">
-            Hi there! I am Mateo
-          </p>
-          <div className="space-y-6 w-full md:w-8/12 lg:w-full">
-            <h1 className="text-5xl text-center lg:text-start lg:text-7xl">
-              WEB DEVELOPER
-            </h1>
-            <p className="w-full text-center lg:text-start text-lg">
-              A passionate Web Developer with 2 years of experience using
-              React.js, Next.js, TailwindCSS and TypeScript
-            </p>
-            <div className="w-full lg:flex flex-col items-center lg:flex-row lg:justify-around space-y-5 lg:space-y-0 hidden">
-              <button className="btn-secondary" onClick={handleOpenModal}>
-                Contact me
-              </button>
-              <button
-                onClick={() => onSectionChange(2)}
-                className="btn-secondary flex -space-x-32"
-              >
-                <RiArrowRightDoubleLine className="w-full h-full justify-center items-center animate-moveInOut" />
-                <RiArrowRightDoubleLine className="w-full h-full justify-center items-center animate-moveInOut" />
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="bg-cover lg:w-6/12 flex justify-center items-center">
-          <Image
-            className="shadow-lg shadow-white w-4/6 sm:w-3/6 h-[335px]"
-            src="/teo.webp"
-            alt="Profile Image"
-            quality={100}
-            width={310}
-            priority
-            height={310}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-        </div>
-        <div className="w-full flex flex-col items-center lg:flex-row lg:justify-around space-y-5 lg:space-y-0 lg:hidden">
-          <button className="btn-secondary" onClick={handleOpenModal}>
-            Contact me
-          </button>
-          <button
-            onClick={() => onSectionChange(2)}
-            className="btn-secondary flex -space-x-32"
+        {socialLinks.map((link, index) => (
+          <a
+            key={index}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-600 hover:text-white transition-colors"
           >
-            <RiArrowRightDoubleLine className="w-full h-full justify-center items-center animate-moveInOut" />
-            <RiArrowRightDoubleLine className="w-full h-full justify-center items-center animate-moveInOut" />
-          </button>
-        </div>
+            {React.cloneElement(link.icon, { size: 20 })}
+          </a>
+        ))}
       </motion.div>
 
+      {/* 4. BARRA DE NAVEGACIÓN INFERIOR */}
+      <SiteFooterNav
+        activeSection={1}
+        onSectionChange={onSectionChange}
+        onOpenModal={handleOpenModal}
+      />
+
+      {/* ModalAbout siempre debe estar presente */}
       {isModalOpen && (
-        <ModalContact isOpen={isModalOpen} onClose={handleCloseModal} />
+        <ModalAbout isOpen={isModalOpen} onClose={handleCloseModal} />
       )}
     </main>
   );

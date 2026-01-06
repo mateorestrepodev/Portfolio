@@ -2,19 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Paleta de colores estilo "Arquitecto/Diseño" */
+  /* Extraídos de tu código, pero centralizados */
+  --color-primary: #AEBD77; 
+  --color-primary-dark: #163020;
+  --color-dark-bg: #000000;
+  --color-light: #ffffff;
+  --color-accent: #393E46;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white antialiased; /* antialiased es clave para la estética premium */
+    overflow-x: hidden; /* Previene scroll horizontal indeseado en móviles */
+  }
+}
+
 @layer components {
-    .btn-primary {
-      @apply  bg-[#AEBD77] font-medium text-black px-3 py-1.5 w-48 h-12 text-xl hover:border-white hover:text-white hover:bg-[#163020] rounded-lg shadow-black shadow-[7.0px_7.0px_8.0px_rgba(0,0,0,0.38)];
-    }
-    .btn-secondary {
-      @apply  bg-white font-medium text-black w-48 h-12 px-3 py-1.5 text-xl hover:border-b-2 border-b-2 border-black border-r hover:border-black hover:text-white hover:bg-[#393E46] rounded-lg shadow-white shadow-[2.0px_2.0px_5.0px_rgba(0,0,0,0.38)];
-    }
-    
+  /* Botón Primario:
+     - Mobile: w-full (para facilitar el touch)
+     - Desktop (sm+): w-48 (diseño controlado)
+     - Transiciones suaves
+  */
+  .btn-primary {
+    @apply flex items-center justify-center w-full sm:w-48 h-12 px-4 py-2 
+           bg-[var(--color-primary)] text-black font-medium text-lg sm:text-xl 
+           rounded-lg shadow-lg shadow-black/40 transition-all duration-300 ease-out
+           hover:bg-[var(--color-primary-dark)] hover:text-white hover:shadow-xl;
   }
 
-  .main-background {
-    background-image: url("/layout.webp");
-    background-size: cover;
-    background-position: center;
+  /* Botón Secundario: Estilo Outline/Minimalista */
+  .btn-secondary {
+    @apply flex items-center justify-center w-full sm:w-48 h-12 px-4 py-2 
+           bg-white text-black font-medium text-lg sm:text-xl 
+           border-2 border-transparent rounded-lg shadow-lg shadow-white/20 
+           transition-all duration-300 ease-out
+           hover:bg-[var(--color-accent)] hover:text-white hover:border-white;
   }
-  
+}
+
+/* Utilidad para fondos de imagen si los usas */
+.main-background {
+  background-color: var(--color-dark-bg);
+  background-size: cover;
+  background-position: center;
+}
