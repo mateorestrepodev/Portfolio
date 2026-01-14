@@ -16,31 +16,31 @@ const projects = [
     id: "p4",
     name: "AEI",
     img: "/aei.jpg",
-    href: "https://aei-constructores.vercel.app/",
+    href: "https://www.aeiconstructores.com/",
   },
   {
     id: "p2",
     name: "Empacol",
     img: "/empacol.jpg",
-    href: "https://www.empacol.com/",
+    href: "https://empacol.vercel.app/",
   },
   {
     id: "p3",
     name: "Glamto",
     img: "/glamto.jpg",
-    href: "https://glamto.vercel.app/",
+    href: "https://www.glampingdelgato.com/",
   },
   {
     id: "p1",
     name: "Liensso",
     img: "/liensso.jpg",
-    href: "#",
+    href: "https://www.liensso.co/",
   },
   {
     id: "p5",
     name: "Numo",
     img: "/numo.jpg",
-    href: "#",
+    href: "https://numocol.vercel.app/",
   },
 ];
 
