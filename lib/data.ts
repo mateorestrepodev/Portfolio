@@ -1,31 +1,47 @@
 // lib/data.ts
 
-// Importamos la "forma" del proyecto que acabamos de definir
 import { Project } from './types';
 
-// Esta es tu lista de proyectos.
-// Llena esto con tus proyectos reales.
 export const projectsData: Project[] = [
+  
   {
-    slug: 'web-odontologa',
-    title: 'Landing Page Odontología',
-    description: 'Sitio web para captación de pacientes.',
-    imageUrl: '/public/glamto.webp',
-    tags: ['Next.js', 'Tailwind'],
-  },
-  {
-    slug: 'app-finanzas',
-    title: 'App de Finanzas Personales',
-    description: 'Aplicación para seguimiento de gastos.',
-    imageUrl: '/public/empacol.svg',
+    slug: 'numo-finanzas',
+    title: 'Numo',
+    description: 'Full-stack personal finance application for real-time tracking and analytics.',
+    imageUrl: '/numo.jpg', 
     tags: ['Next.js', 'Supabase', 'TypeScript'],
+    href: 'https://numocol.vercel.app/',
   },
   {
-    slug: 'otro-proyecto',
-    title: 'Mi Portafolio',
-    description: 'El portafolio que estás viendo ahora.',
-    imageUrl: '/public/aei.webp',
-    tags: ['React', 'Framer Motion'],
+    slug: 'liensso-arquitectura',
+    title: 'Liensso Architecture',
+    description: 'High-performance digital portfolio for an architecture firm with advanced animations.',
+    imageUrl: '/liensso.jpg',
+    tags: ['React', 'Framer Motion', 'TypeScript'],
+    href: 'https://www.liensso.co/',
   },
-  // ...agrega más proyectos aquí
+  {
+    slug: 'glamto-petcare',
+    title: 'Glamto',
+    description: 'Comprehensive booking and management platform for a specialized pet care facility.',
+    imageUrl: '/glamto.jpg',
+    tags: ['Next.js', 'React', 'Node.js'],
+    href: 'https://webglamto.vercel.app/',
+  },
+  {
+    slug: 'aei-constructores',
+    title: 'AEI Constructores',
+    description: 'Corporate website optimized for SEO and lead generation in the engineering sector.',
+    imageUrl: '/aei.jpg',
+    tags: ['Next.js', 'Tailwind CSS'],
+    href: 'https://www.aeiconstructores.com/',
+  },
+  {
+    slug: 'empacol-b2b',
+    title: 'Empacol',
+    description: 'Digital catalog and B2B interface streamlining the packaging supply chain.',
+    imageUrl: '/empacol.jpg',
+    tags: ['React', 'CSS Modules'],
+    href: 'https://empacol.vercel.app/',
+  }
 ];

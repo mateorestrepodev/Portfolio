@@ -17,12 +17,11 @@ export default function Section1({ onSectionChange }: any) {
 
   const aboutMe = {
     name: "Mateo",
-    // Título más fuerte: Abarca Web y Móvil
     title: "Full Stack & Mobile Developer",
     profileImage: "/teinho.png",
-    // Bio estratégica: Seniority + Tech Stack + Filosofía de diseño
-    bio: "Senior Developer with 5+ years of experience. I craft subtle, high-performance web and mobile applications using Next.js, React Native, and TypeScript.",
-    status: "Available",
+    // Cambio: "scalable" (escalable) o "intuitive" (intuitivas) en lugar de "subtle"
+    bio: "Software Engineer with 5+ years of experience. I craft scalable, high-performance web and mobile applications using Next.js, React Native, and TypeScript, bridging complex engineering with intuitive design.",
+    status: "Available to work", // "Available to work" es un poco más claro que solo "Available"
   };
 
   const socialLinks = [
