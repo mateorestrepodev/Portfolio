@@ -27,8 +27,11 @@ export default function Section2({ onSectionChange }: any) {
 
   // Links de redes
   const socialLinks = [
-    { icon: <FiLinkedin />, href: "https://www.linkedin.com/in/rpo95/" },
-    { icon: <FiGithub />, href: "https://github.com/tu-usuario" },
+    {
+      icon: <FiLinkedin />,
+      href: "https://www.linkedin.com/in/mateorestrepodev/",
+    },
+    { icon: <FiGithub />, href: "https://github.com/mateorestrepodev" },
     { icon: <FiInstagram />, href: "https://www.instagram.com/rpo95?" },
   ];
 
