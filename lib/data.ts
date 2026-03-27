@@ -4,6 +4,23 @@ import { Project } from './types';
 
 export const projectsData: Project[] = [
   
+  
+    {
+      slug: 'liensso-arquitectura',
+      title: 'Liensso Architecture',
+      description: 'High-performance digital portfolio for an architecture firm with advanced animations.',
+      imageUrl: '/liensso.jpg',
+      tags: ['React', 'Framer Motion', 'TypeScript'],
+      href: 'https://www.liensso.co/',
+    },
+    {
+    slug: 'aei-actas-app',
+    title: 'AEI Internal Dashboard',
+    description: 'Secure enterprise application for project document management, featuring drag-and-drop uploads and automated PDF reporting.',
+    imageUrl: '/aeiapp.png', // Tu captura con datos ficticios
+    tags: ['Next.js', 'React', 'PDF Generation', 'Supabase'],
+    href: '', // Aquí puedes poner el link al video de demo en lugar del sitio en vivo
+  },
   {
     slug: 'numo-finanzas',
     title: 'Numo',
@@ -11,16 +28,7 @@ export const projectsData: Project[] = [
     imageUrl: '/numo.jpg', 
     tags: ['Next.js', 'Supabase', 'TypeScript'],
     href: 'https://numocol.vercel.app/',
-  },
-  {
-    slug: 'liensso-arquitectura',
-    title: 'Liensso Architecture',
-    description: 'High-performance digital portfolio for an architecture firm with advanced animations.',
-    imageUrl: '/liensso.jpg',
-    tags: ['React', 'Framer Motion', 'TypeScript'],
-    href: 'https://www.liensso.co/',
-  },
-  {
+  },{
     slug: 'glamto-petcare',
     title: 'Glamto',
     description: 'Comprehensive booking and management platform for a specialized pet care facility.',
