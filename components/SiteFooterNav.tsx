@@ -6,6 +6,7 @@ import {
   RiUser3Line,
   RiCodeSSlashLine,
   RiLayoutMasonryLine,
+  RiFileDownloadLine, // <-- Nuevo icono para el CV
 } from "react-icons/ri";
 
 interface SiteFooterNavProps {
@@ -19,30 +20,28 @@ export default function SiteFooterNav({
   onSectionChange,
   onOpenModal,
 }: SiteFooterNavProps) {
+  // Clases base para desktop y móvil
   const desktopBtnClasses =
-    "hidden md:block text-sm font-semibold px-3 py-2 rounded-md transition-colors uppercase tracking-wide";
+    "hidden md:flex items-center justify-center gap-2 text-sm font-semibold px-3 py-2 rounded-md transition-all uppercase tracking-wide";
   const mobileBtnClasses =
     "md:hidden p-3 rounded-full transition-all flex items-center justify-center";
 
   return (
     <motion.div
-      // --- CORRECCIÓN DE CENTRADO ---
-      // 1. Mobile: 'fixed', 'bottom-6', 'left-0', 'right-0', 'mx-auto'.
-      //    Esto "agarra" el elemento de ambos lados y con mx-auto lo centra matemáticamente perfecto.
-      // 2. Desktop: Reseteamos todo ('md:absolute', 'md:right-9', 'md:left-auto', 'md:mx-0').
-      className="fixed bottom-6 left-0 right-0 mx-auto w-[90%] z-50 max-w-[350px]
+      // Aumenté el max-w en móvil a 380px para que los 5 botones quepan perfectamente sin apretarse.
+      className="fixed bottom-6 left-0 right-0 mx-auto w-[90%] z-50 max-w-[380px]
                  md:absolute md:bottom-10 md:right-9 md:left-auto md:mx-0 md:w-auto md:max-w-none"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 1 } }}
     >
       <div
-        className="flex items-center justify-between md:justify-center gap-2 md:gap-6 px-6 py-3 md:px-4 md:py-2
+        className="flex items-center justify-between md:justify-center gap-2 md:gap-4 px-5 py-3 md:px-4 md:py-2
                    bg-black/60 backdrop-blur-xl md:bg-white/0 md:backdrop-blur-lg 
-                   rounded-lg md:rounded-md border border-white/10 shadow-2xl md:shadow-lg"
+                   rounded-2xl md:rounded-md border border-white/10 shadow-2xl md:shadow-lg"
       >
         {/* === 1. LOGO HOME (Sección 1) === */}
         <button
-          className={`w-11 h-11  hover:scale-105 rounded-md transition-colors ${
+          className={`w-11 h-11 hover:scale-105 rounded-md transition-colors ${
             activeSection === 1
               ? "bg-white text-black"
               : "bg-transparent text-white"
@@ -62,7 +61,6 @@ export default function SiteFooterNav({
         >
           About Me
         </button>
-        {/* Icono Móvil */}
         <button
           className={`${mobileBtnClasses} text-white/70 hover:text-white hover:bg-white/10`}
           onClick={onOpenModal}
@@ -81,7 +79,6 @@ export default function SiteFooterNav({
         >
           Skills
         </button>
-        {/* Icono Móvil */}
         <button
           className={`${mobileBtnClasses} ${
             activeSection === 4
@@ -104,7 +101,6 @@ export default function SiteFooterNav({
         >
           Projects
         </button>
-        {/* Icono Móvil */}
         <button
           className={`${mobileBtnClasses} ${
             activeSection === 3
@@ -115,6 +111,32 @@ export default function SiteFooterNav({
         >
           <RiLayoutMasonryLine size={24} />
         </button>
+
+        {/* Separador Visual Desktop */}
+        <div className="hidden md:block w-px h-6 bg-white/20 mx-2"></div>
+
+        {/* === 5. BOTÓN DOWNLOAD CV (NUEVO CTA PRINCIPAL) === */}
+        {/* Desktop: Destaca al ser de texto blanco sólido y tener un pequeño icono */}
+        <a
+          href="/cv.pdf"
+          download="Mateo_Restrepo_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${desktopBtnClasses} text-white hover:text-green-400 border border-white/20 hover:border-green-400/50 hover:bg-green-400/10`}
+        >
+          CV <RiFileDownloadLine size={16} />
+        </a>
+
+        {/* Mobile: Destaca visualmente sobre los demás iconos grises */}
+        <a
+          href="/cv.pdf"
+          download="Mateo_Restrepo_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${mobileBtnClasses} text-white bg-white/10 border border-white/20 hover:bg-green-400/20 hover:text-green-400 hover:border-green-400/50`}
+        >
+          <RiFileDownloadLine size={24} />
+        </a>
       </div>
     </motion.div>
   );
