@@ -21,7 +21,7 @@ export default function SocialMedia() {
         <Link
           target="_blank"
           className="w-[90px] h-[90px] border my-2  flex flex-col justify-center items-center bg-black "
-          href="https://www.linkedin.com/in/rpo95/"
+          href="https://www.linkedin.com/in/mateorestrepodev/"
         >
           <Image
             src="/linkedin.webp"

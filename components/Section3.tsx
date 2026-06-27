@@ -84,7 +84,7 @@ export default function Section3({ onSectionChange }: any) {
             return (
               <motion.div
                 key={project.slug} // Usamos slug como key
-                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-video rounded-lg shadow-2xl"
+                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-[20.9/9]  rounded-lg shadow-2xl"
                 style={{ zIndex }}
                 animate={{
                   x: `${distance * 15}%`,

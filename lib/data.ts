@@ -9,9 +9,17 @@ export const projectsData: Project[] = [
       slug: 'liensso-arquitectura',
       title: 'Liensso Architecture',
       description: 'High-performance digital portfolio for an architecture firm with advanced animations.',
-      imageUrl: '/liensso.jpg',
+      imageUrl: '/liensso.webp',
       tags: ['React', 'Framer Motion', 'TypeScript'],
       href: 'https://www.liensso.co/',
+    },
+    {
+      slug: 'estudio-epico',
+      title: 'Estudio ēpico',
+      description: 'Full-stack bespoke e-commerce and catalog management system for an interior design firm. Engineered with a custom Supabase database, 3D model visualization, and dynamic variant pricing.',
+      imageUrl: '/epico.webp', // Sugerencia: Usa formato .webp para optimización SEO/Performance
+      tags: ['Next.js', 'Supabase', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+      href: 'https://www.estudioepico.com/',
     },
     {
     slug: 'aei-actas-app',
@@ -40,7 +48,7 @@ export const projectsData: Project[] = [
     slug: 'aei-constructores',
     title: 'AEI Constructores',
     description: 'Corporate website optimized for SEO and lead generation in the engineering sector.',
-    imageUrl: '/aei.jpg',
+    imageUrl: '/aei.webp',
     tags: ['Next.js', 'Tailwind CSS'],
     href: 'https://www.aeiconstructores.com/',
   },
