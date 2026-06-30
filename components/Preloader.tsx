@@ -13,11 +13,13 @@ import LogoTEO from "./LogoTEO";
 // Al definirlo aquí, la referencia nunca cambia y solucionamos el error de ESLint
 // sin necesidad de usar useMemo.
 const PROJECTS = [
-  { id: "p1", name: "AEI", img: "/aei.jpg" },
-  { id: "p2", name: "Empacol", img: "/empacol.jpg" },
-  { id: "p3", name: "Glamto", img: "/glamto.jpg" },
-  { id: "p4", name: "Liensso", img: "/liensso.jpg" },
-  { id: "p5", name: "Numo", img: "/numo.jpg" },
+  { id: "p1", name: "Liensso", img: "/liensso.webp" },
+  { id: "p2", name: "Epico", img: "/epico.webp" },
+  { id: "p3", name: "Ebc", img: "/ebc.webp" },
+  { id: "p4", name: "AEI", img: "/aei.webp" },
+  { id: "p5", name: "Empacol", img: "/empacol.jpg" },
+  { id: "p6", name: "Glamto", img: "/glamto.jpg" },
+  { id: "p7", name: "Numo", img: "/numo.jpg" },
 ];
 
 const useMousePosition = () => {
@@ -69,7 +71,7 @@ const FadingImage: React.FC<{
   return (
     <motion.div
       // Clases responsivas: w-48 en móvil, w-96 en desktop
-      className="fixed pointer-events-none z-10 w-48 h-32 md:w-96 md:h-64 overflow-hidden rounded-lg"
+      className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-[20.9/9]  "
       style={{ top: image.y, left: image.x }}
       variants={imageVariants}
       initial="hidden"

@@ -84,7 +84,7 @@ export default function Section3({ onSectionChange }: any) {
             return (
               <motion.div
                 key={project.slug} // Usamos slug como key
-                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-[20.9/9]  rounded-lg shadow-2xl"
+                className="absolute w-[80%] md:w-[60%] lg:w-[45%] aspect-[20.9/9]   shadow-2xl"
                 style={{ zIndex }}
                 animate={{
                   x: `${distance * 15}%`,
@@ -104,7 +104,7 @@ export default function Section3({ onSectionChange }: any) {
                 }}
               >
                 <div
-                  className={`relative w-full h-full rounded-lg overflow-hidden cursor-pointer group border border-white/10 bg-gray-900`}
+                  className={`relative w-full h-full  overflow-hidden cursor-pointer group border border-white/10 bg-gray-900`}
                 >
                   <Image
                     src={project.imageUrl} // Usamos imageUrl
@@ -140,21 +140,21 @@ export default function Section3({ onSectionChange }: any) {
                         {project.tags.map((tech, i) => (
                           <span
                             key={i}
-                            className="text-[10px] md:text-xs font-medium bg-white/10 border border-white/20 text-green-400 px-2 py-1 rounded-md"
+                            className="text-[10px] md:text-xs font-medium bg-white/10 border border-white/20 text-green-400 px-2 py-1 "
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      <span className="text-xs md:text-sm font-semibold bg-white text-black px-4 md:px-6 py-2 rounded-lg transform scale-95 hover:scale-105 transition-transform pointer-events-none">
+                      <span className="text-xs md:text-sm font-semibold bg-white text-black px-4 md:px-6 py-2  transform scale-95 hover:scale-105 transition-transform pointer-events-none">
                         Visit Live Site
                       </span>
                     </div>
                   )}
 
                   {isActive && (
-                    <div className="lg:hidden absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white/80 border border-white/20 z-30">
+                    <div className="lg:hidden absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1  text-[10px] text-white/80 border border-white/20 z-30">
                       Tap to open
                     </div>
                   )}
@@ -168,14 +168,14 @@ export default function Section3({ onSectionChange }: any) {
         <div className="absolute w-full flex justify-between px-4 md:px-12 pointer-events-none z-50">
           <button
             onClick={() => paginate(-1)}
-            className="pointer-events-auto p-3 rounded-full bg-black/20 backdrop-blur-md border border-white/10 
+            className="pointer-events-auto p-3  bg-black/20 backdrop-blur-md border border-white/10 
                         text-white/70 hover:text-white hover:bg-white/10 transition-all"
           >
             <RiArrowLeftLine size={28} />
           </button>
           <button
             onClick={() => paginate(1)}
-            className="pointer-events-auto p-3 rounded-full bg-black/20 backdrop-blur-md border border-white/10 
+            className="pointer-events-auto p-3  bg-black/20 backdrop-blur-md border border-white/10 
                         text-white/70 hover:text-white hover:bg-white/10 transition-all"
           >
             <RiArrowRightLine size={28} />

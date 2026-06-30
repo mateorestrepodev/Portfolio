@@ -20,7 +20,7 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
         // max-w-lg: Un ancho máximo más contenido (menos ancho que antes).
         // max-h-[85vh]: Altura máxima del 85% de la pantalla para evitar desbordes verticales.
         // overflow-y-auto: Scroll interno si el contenido es muy largo en móviles pequeños.
-        className="relative bg-[#0a0a0a] text-white border border-white/10 rounded-lg shadow-2xl 
+        className="relative bg-[#0a0a0a] text-white border border-white/10  shadow-2xl 
                    w-full max-w-lg max-h-[85vh] overflow-y-auto flex flex-col"
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -33,7 +33,7 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
         {/* --- Botón de Cierre --- */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors z-20"
+          className="absolute top-3 right-3 p-2  hover:bg-white/10 text-gray-400 hover:text-white transition-colors z-20"
         >
           <RiCloseLine size={24} />
         </button>
@@ -49,8 +49,8 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
               <span className="text-gray-400 text-sm">
                 Full Stack Developer
               </span>
-              <span className="w-1 h-1 bg-gray-600 rounded-full" />
-              <span className="text-green-400 text-xs font-semibold bg-green-400/10 px-2 py-0.5 rounded border border-green-400/20">
+              <span className="w-1 h-1 bg-gray-600 " />
+              <span className="text-green-400 text-xs font-semibold bg-green-400/10 px-2 py-0.5  border border-green-400/20">
                 5+ Years Exp.
               </span>
             </div>
@@ -66,7 +66,7 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
             {/* Grid de Servicios (Más compacto) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Web */}
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5">
+              <div className="bg-white/5 p-3  border border-white/5">
                 <div className="flex items-center gap-2 mb-1 text-white font-medium text-sm">
                   <RiGlobalLine className="text-blue-400" size={16} />
                   <span>Web Dev</span>
@@ -77,7 +77,7 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
               </div>
 
               {/* Mobile */}
-              <div className="bg-white/5 p-3 rounded-lg border border-white/5">
+              <div className="bg-white/5 p-3  border border-white/5">
                 <div className="flex items-center gap-2 mb-1 text-white font-medium text-sm">
                   <RiSmartphoneLine className="text-purple-400" size={16} />
                   <span>Mobile Apps</span>

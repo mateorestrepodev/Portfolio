@@ -22,9 +22,9 @@ export default function SiteFooterNav({
 }: SiteFooterNavProps) {
   // Clases base para desktop y móvil
   const desktopBtnClasses =
-    "hidden md:flex items-center justify-center gap-2 text-sm font-semibold px-3 py-2 rounded-md transition-all uppercase tracking-wide";
+    "hidden md:flex items-center justify-center gap-2 text-sm font-semibold px-3 py-2  transition-all uppercase tracking-wide";
   const mobileBtnClasses =
-    "md:hidden p-3 rounded-full transition-all flex items-center justify-center";
+    "md:hidden p-3  transition-all flex items-center justify-center";
 
   return (
     <motion.div
@@ -37,11 +37,11 @@ export default function SiteFooterNav({
       <div
         className="flex items-center justify-between md:justify-center gap-2 md:gap-4 px-5 py-3 md:px-4 md:py-2
                    bg-black/60 backdrop-blur-xl md:bg-white/0 md:backdrop-blur-lg 
-                   rounded-2xl md:rounded-md border border-white/10 shadow-2xl md:shadow-lg"
+                    md: border border-white/10 shadow-2xl md:shadow-lg"
       >
         {/* === 1. LOGO HOME (Sección 1) === */}
         <button
-          className={`w-11 h-11 hover:scale-105 rounded-md transition-colors ${
+          className={`w-11 h-11 hover:scale-105  transition-colors ${
             activeSection === 1
               ? "bg-white text-black"
               : "bg-transparent text-white"

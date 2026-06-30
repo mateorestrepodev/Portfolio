@@ -67,7 +67,7 @@ export default function Section2({ onSectionChange }: any) {
 
         <button
           className="text-sm font-medium border border-gray-700 px-5 py-2 
-                     hover:bg-white hover:text-black transition-colors rounded-md duration-300"
+                     hover:bg-white hover:text-black transition-colors  duration-300"
         >
           CONTACT
         </button>
@@ -86,8 +86,8 @@ export default function Section2({ onSectionChange }: any) {
             animate="visible"
           >
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-md bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-md h-3 w-3 bg-green-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full  bg-green-400 opacity-75"></span>
+              <span className="relative inline-flex  h-3 w-3 bg-green-500"></span>
             </span>
             <span className="text-sm text-green-400">{aboutMe.status}</span>
           </motion.div>

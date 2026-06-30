@@ -125,13 +125,13 @@ export default function Section4({ onSectionChange }: Section4Props) {
             >
               <button
                 onClick={() => paginate(-1)}
-                className="text-white/50 hover:text-white transition-colors p-3 border border-white/30 rounded-full hover:border-white"
+                className="text-white/50 hover:text-white transition-colors p-3 border border-white/30  hover:border-white"
               >
                 <RiArrowUpLine size={24} />
               </button>
               <button
                 onClick={() => paginate(1)}
-                className="text-white/50 hover:text-white transition-colors p-3 border border-white/30 rounded-full hover:border-white"
+                className="text-white/50 hover:text-white transition-colors p-3 border border-white/30  hover:border-white"
               >
                 <RiArrowDownLine size={24} />
               </button>

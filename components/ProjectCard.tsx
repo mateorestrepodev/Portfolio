@@ -14,7 +14,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div
         className="
           overflow-hidden 
-          rounded-lg 
+           
           bg-gray-800 
           shadow-lg
           shadow-white
@@ -42,7 +42,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 text-xs font-semibold text-blue-300 bg-blue-900/50 rounded-full"
+                className="px-2 py-0.5 text-xs font-semibold text-blue-300 bg-blue-900/50 "
               >
                 {tag}
               </span>

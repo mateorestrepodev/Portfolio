@@ -33,7 +33,7 @@ export default function SiteHeader({ onSectionChange }: SiteHeaderProps) {
         target="_blank"
         rel="noopener noreferrer"
         className="text-sm font-medium border border-gray-600 px-6 py-2 
-                   bg-black/20 backdrop-blur-sm text-white rounded-md
+                   bg-black/20 backdrop-blur-sm text-white 
                    hover:bg-white hover:text-black transition-colors duration-300"
       >
         CONTACT

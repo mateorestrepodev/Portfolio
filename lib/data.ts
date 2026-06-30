@@ -22,6 +22,22 @@ export const projectsData: Project[] = [
       href: 'https://www.estudioepico.com/',
     },
     {
+      slug: 'ebc',
+      title: 'Etiquette Build Corp',
+      description: 'Full-stack bespoke e-commerce and catalog management system for an interior design firm. Engineered with a custom Supabase database, 3D model visualization, and dynamic variant pricing.',
+      imageUrl: '/ebc.webp', // Sugerencia: Usa formato .webp para optimización SEO/Performance
+      tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+      href: 'https://ebc-canada.vercel.app/',
+    },
+    {
+      slug: 'aei-constructores',
+      title: 'AEI Constructores',
+      description: 'Corporate website optimized for SEO and lead generation in the engineering sector.',
+      imageUrl: '/aei.webp',
+      tags: ['Next.js', 'Tailwind CSS'],
+      href: 'https://www.aeiconstructores.com/',
+    },
+    {
     slug: 'aei-actas-app',
     title: 'AEI Internal Dashboard',
     description: 'Secure enterprise application for project document management, featuring drag-and-drop uploads and automated PDF reporting.',
@@ -43,14 +59,6 @@ export const projectsData: Project[] = [
     imageUrl: '/glamto.jpg',
     tags: ['Next.js', 'React', 'Node.js'],
     href: 'https://webglamto.vercel.app/',
-  },
-  {
-    slug: 'aei-constructores',
-    title: 'AEI Constructores',
-    description: 'Corporate website optimized for SEO and lead generation in the engineering sector.',
-    imageUrl: '/aei.webp',
-    tags: ['Next.js', 'Tailwind CSS'],
-    href: 'https://www.aeiconstructores.com/',
   },
   {
     slug: 'empacol-b2b',
