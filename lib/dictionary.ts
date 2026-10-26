@@ -6,8 +6,8 @@ export const dictionary = {
   en: {
     // --- SEO Metadata ---
     meta: {
-      title: "Mateo Restrepo | Full Stack & Mobile Developer",
-      description: "Senior Developer crafting high-performance web and mobile applications using Next.js, React Native, and TypeScript. 5+ years of experience.",
+      title: "Mateo Restrepo | Web Developer Developer",
+      description: "Senior Developer crafting high-performance web and web applications using Next.js, React, and TypeScript. 5+ years of experience.",
     },
     
     // --- Header & Navigation ---
@@ -22,8 +22,8 @@ export const dictionary = {
     // --- Section 1 (Home/Bio) ---
     home: {
       status: "Available for new projects",
-      role: "Full Stack & Mobile Developer",
-      bio: "Senior Developer with 5+ years of experience. I craft subtle, high-performance web and mobile applications using Next.js, React Native, and TypeScript.",
+      role: "Web Developer",
+      bio: "Senior Developer with 5+ years of experience. I craft subtle, high-performance web and web applications using Next.js, React , and TypeScript.",
     },
 
     // --- Section 3 (Projects) ---
@@ -57,7 +57,7 @@ export const dictionary = {
   es: {
     // --- SEO Metadata ---
     meta: {
-      title: "Mateo Restrepo | Desarrollador Full Stack y Móvil",
+      title: "Mateo Restrepo | Desarrollador web",
       description: "Desarrollador Senior creando aplicaciones web y móviles de alto rendimiento con Next.js, React Native y TypeScript. Más de 5 años de experiencia.",
     },
     

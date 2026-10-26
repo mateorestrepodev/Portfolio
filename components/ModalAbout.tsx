@@ -75,17 +75,6 @@ export default function ModalContact({ isOpen, onClose }: ModalContactProps) {
                   Scalable apps with <strong>Next.js, TS & Tailwind</strong>.
                 </p>
               </div>
-
-              {/* Mobile */}
-              <div className="bg-white/5 p-3  border border-white/5">
-                <div className="flex items-center gap-2 mb-1 text-white font-medium text-sm">
-                  <RiSmartphoneLine className="text-purple-400" size={16} />
-                  <span>Mobile Apps</span>
-                </div>
-                <p className="text-xs text-gray-400">
-                  Cross-platform solutions with <strong>React Native</strong>.
-                </p>
-              </div>
             </div>
 
             <p className="text-sm text-gray-500 italic">

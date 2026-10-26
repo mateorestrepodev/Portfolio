@@ -17,10 +17,10 @@ export default function Section1({ onSectionChange }: any) {
 
   const aboutMe = {
     name: "Mateo",
-    title: "Full Stack & Mobile Developer",
+    title: "Web Developer",
     profileImage: "/teinho.png",
     // Cambio: "scalable" (escalable) o "intuitive" (intuitivas) en lugar de "subtle"
-    bio: "Software Engineer with 5+ years of experience. I craft scalable, high-performance web and mobile applications using Next.js, React Native, and TypeScript, bridging complex engineering with intuitive design.",
+    bio: "Web Developer with 5+ years of experience. I craft scalable, high-performance web and  applications using Next.js, and TypeScript, bridging complex engineering with intuitive design.",
     status: "Available to work", // "Available to work" es un poco más claro que solo "Available"
   };
 
